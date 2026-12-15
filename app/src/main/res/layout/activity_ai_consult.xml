@@ -1,0 +1,1078 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/consultRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pastel_screen_gradient"
+    tools:context=".ui.aiconsult.AiConsultActivity">
+
+    <!-- ================================================================================= -->
+    <!-- BƯỚC 1: GIAO DIỆN CHAT AI TÌM NHU CẦU (CHUẨN ẢNH MẪU 1)                            -->
+    <!-- ================================================================================= -->
+    <LinearLayout
+        android:id="@+id/containerStep1Chat"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header Bước 1: Nút quay lại tròn | Avatar AI + Chấm xanh | Tiêu đề | Nút Tùy chọn/Bước 2 -->
+        <LinearLayout
+            android:id="@+id/headerStep1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp">
+
+            <FrameLayout
+                android:id="@+id/btnStep1Back"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_header_circle_btn"
+                android:clickable="true"
+                android:contentDescription="@string/action_back"
+                android:elevation="1dp"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/text_primary" />
+            </FrameLayout>
+
+            <!-- Avatar Chip AI kèm chấm xanh Trực tuyến -->
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="12dp">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_consult_ai_avatar">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cpu"
+                        app:tint="@color/consult_cta_text" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_consult_online_dot" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="AI TƯ VẤN BUILD PC"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Chuyên gia AI · PC Parts"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/tvStep1OnlineStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="● Trực tuyến"
+                    android:textColor="@color/consult_online_dot"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Nút góc phải: Xem phân tích cấu hình (Bước 2) hoặc Tạo cuộc trò chuyện mới -->
+            <FrameLayout
+                android:id="@+id/btnStep1Menu"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_header_circle_btn"
+                android:clickable="true"
+                android:contentDescription="Tùy chọn tư vấn"
+                android:elevation="1dp"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="ⓘ"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/outline_soft" />
+
+        <!-- Thanh tiến trình nhỏ dạng viên thuốc nổi giữa màn hình -->
+        <LinearLayout
+            android:id="@+id/pillStep1Progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_consult_step_pill"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="7dp">
+
+            <TextView
+                android:id="@+id/tvStep1ProgressLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Bước 1: Trò chuyện tìm nhu cầu · Đang tư vấn"
+                android:textColor="@color/text_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressStep1"
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="45"
+                app:indicatorColor="@color/brand_primary"
+                app:trackColor="@color/build_progress_track"
+                app:trackCornerRadius="3dp"
+                app:trackThickness="3dp" />
+        </LinearLayout>
+
+        <!-- Danh sách tin nhắn hội thoại AI & Người dùng -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvConsultMessages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp" />
+
+        <!-- Dải trạng thái khi AI đang phân tích kho SQLite -->
+        <LinearLayout
+            android:id="@+id/layoutStep1Thinking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:layout_width="56dp"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorColor="@color/brand_primary"
+                app:trackColor="@color/build_progress_track"
+                app:trackCornerRadius="3dp"
+                app:trackThickness="3dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="AI đang quét kho linh kiện &amp; kiểm tra tương thích..."
+                android:textColor="@color/brand_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Thanh nhập liệu dưới cùng dạng Pill -->
+        <LinearLayout
+            android:id="@+id/bottomStep1InputBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <!-- Nút mở nhanh Form chọn nhu cầu & ngân sách (Bước 2) -->
+            <FrameLayout
+                android:id="@+id/btnQuickOpenForm"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_header_circle_btn"
+                android:clickable="true"
+                android:contentDescription="Mở form chọn nhu cầu"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_tune_filter" />
+            </FrameLayout>
+
+            <!-- Ô nhập tin nhắn Pill -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp">
+
+                <EditText
+                    android:id="@+id/etConsultInput"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Nhập tin nhắn cho AI..."
+                    android:imeOptions="actionSend"
+                    android:inputType="textCapSentences"
+                    android:maxLines="2"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="13.5sp" />
+
+                <ImageView
+                    android:id="@+id/btnQuickPromptSample"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:clickable="true"
+                    android:contentDescription="Gợi ý câu hỏi"
+                    android:focusable="true"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_sparkles_ai" />
+            </LinearLayout>
+
+            <!-- Nút Gửi tròn Gradient -->
+            <FrameLayout
+                android:id="@+id/btnConsultSend"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_consult_send_btn"
+                android:clickable="true"
+                android:contentDescription="Gửi tin nhắn"
+                android:elevation="2dp"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_send_plane" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================================================================================= -->
+    <!-- BƯỚC 2: GIAO DIỆN PHÂN TÍCH & CHI TIẾT CẤU HÌNH (CHUẨN ẢNH MẪU 2)                 -->
+    <!-- ================================================================================= -->
+    <LinearLayout
+        android:id="@+id/containerStep2Result"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Header Bước 2 -->
+        <LinearLayout
+            android:id="@+id/headerStep2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp">
+
+            <FrameLayout
+                android:id="@+id/btnStep2Back"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_header_circle_btn"
+                android:clickable="true"
+                android:contentDescription="@string/action_back"
+                android:elevation="1dp"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="TƯ VẤN BUILD PC THEO NHU CẦU"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="AI tự động phân tích &amp; chọn linh kiện tối ưu"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- Nút góc phải chuyển nhanh về khung Chat Bước 1 -->
+            <FrameLayout
+                android:id="@+id/btnStep2ToChat"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_header_circle_btn"
+                android:clickable="true"
+                android:contentDescription="Mở khung chat AI"
+                android:elevation="1dp"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_sparkles_ai" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Nội dung cuộn dọc gồm 3 Card rõ ràng -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollStep2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="18dp">
+
+                <!-- ==================== CARD 1: 1. NHẬP NHU CẦU & NGÂN SÁCH ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/surface_card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="@color/outline_soft"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1. NHẬP NHU CẦU &amp; NGÂN SÁCH"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Chọn mục đích sử dụng (chọn nhiều mục):"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+
+                        <!-- Hàng 1 mục đích: Gaming Esports + Gaming AAA -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/chipPurposeEsports"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1.05"
+                                android:background="@drawable/bg_auth_role_selected"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="🎮 Gaming Esports ✓"
+                                android:textColor="@color/brand_on_primary_container"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/chipPurposeAaa"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1.05"
+                                android:background="@drawable/bg_auth_role_selected"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="🔥 Gaming AAA / 3D ✓"
+                                android:textColor="@color/brand_on_primary_container"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Hàng 2 mục đích: Edit Video / Render + Lập trình -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/chipPurposeRender"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="🎨 Edit Video / Render"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/chipPurposeCoding"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:text="💻 Lập trình / Máy ảo"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+
+                        <!-- Hàng 3 mục đích: Văn phòng + Độ phân giải màn hình nhanh (1080p / 2K / 4K) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/chipPurposeOffice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="🏢 Văn phòng / Học tập"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:id="@+id/chipRes1080p"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:background="@drawable/bg_auth_role_selected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:paddingStart="9dp"
+                                android:paddingEnd="9dp"
+                                android:text="1080p"
+                                android:textColor="@color/brand_on_primary_container"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/chipRes2k"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="4dp"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:paddingStart="9dp"
+                                android:paddingEnd="9dp"
+                                android:text="2K"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/chipRes4k"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="4dp"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:paddingStart="9dp"
+                                android:paddingEnd="9dp"
+                                android:text="4K"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Ngân sách dự kiến + Thanh kéo Slider 7Tr - 50Tr -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ngân sách dự kiến: "
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvBudgetValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="18.5 Triệu"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderConsultBudget"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="0.5"
+                            android:value="18.5"
+                            android:valueFrom="7.0"
+                            android:valueTo="50.0"
+                            app:haloColor="@color/brand_primary_container"
+                            app:thumbColor="@color/brand_primary"
+                            app:tickVisible="false"
+                            app:trackColorActive="@color/brand_primary"
+                            app:trackColorInactive="@color/build_progress_track" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-6dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="7Tr"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="50Tr"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- 4 Nút chọn nhanh ngân sách: < 10Tr | 10 - 15Tr | 15 - 25Tr | > 25Tr -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/btnBudgetUnder10"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="&lt; 10Tr"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/btnBudget10To15"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="10 - 15Tr"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/btnBudget15To25"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_selected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="15 - 25Tr"
+                                android:textColor="@color/brand_on_primary_container"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnBudgetOver25"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_auth_role_unselected"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="&gt; 25Tr"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+
+                        <!-- Ô Ghi chú thêm (tùy chọn) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_auth_role_unselected"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="✎ "
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp" />
+
+                            <EditText
+                                android:id="@+id/etConsultNote"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@null"
+                                android:hint="Ghi chú thêm: Ưu tiên case trắng, có sẵn Wi-Fi..."
+                                android:imeOptions="actionDone"
+                                android:inputType="text"
+                                android:maxLines="1"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Nút chính full-width: PHÂN TÍCH & ĐỀ XUẤT CẤU HÌNH -->
+                        <TextView
+                            android:id="@+id/btnAnalyzeRecommend"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_consult_grad_cta"
+                            android:clickable="true"
+                            android:elevation="2dp"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="✨ PHÂN TÍCH &amp; ĐỀ XUẤT CẤU HÌNH"
+                            android:textColor="@color/consult_cta_text"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <!-- 2 Nút tối ưu nhanh ±15% (Góp ý nâng cao) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/btnOptimizeSave"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_kpi_tile"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="↓ Tiết kiệm hơn (-15%)"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnOptimizeBoost"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_kpi_tile"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="↑ Mạnh hơn (+15%)"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==================== CARD 2: 2. PHÂN TÍCH TỪ AI ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/surface_card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="@color/outline_soft"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:maxLines="1"
+                                android:text="2. PHÂN TÍCH TỪ AI (AI RECOMMENDATION)"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvAiEngineSourceTag"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_auth_role_selected"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingTop="2dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="2dp"
+                                android:text="⚡ AI Gemini"
+                                android:textColor="@color/brand_on_primary_container"
+                                android:textSize="10.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_kpi_tile"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:id="@+id/tvRecBuildHeadline"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="✨ Bộ PC Gaming &amp; Đồ Họa · Wi-Fi"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvBulletMatch"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:lineSpacingExtra="2dp"
+                                android:text="✓ Độ đáp ứng: ~96% mượt mà Gaming AAA &amp; Esports ở 1080p High."
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvBulletReason"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:lineSpacingExtra="2dp"
+                                android:text="✓ Lý do chọn: Dồn ngân sách vào RTX 4060 + Core i5-12400F tránh nghẽn cổ chai."
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvBulletCompat"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:lineSpacingExtra="2dp"
+                                android:text="✓ Tương thích: 100% Đồng bộ (Socket LGA1700, RAM DDR4, Nguồn ≥ TDP + 100W)."
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvBulletFps"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:lineSpacingExtra="2dp"
+                                android:text="✓ Hiệu năng dự kiến: Valorant ~295 FPS · Game AAA (DLSS) ~85 FPS."
+                                android:textColor="@color/brand_primary"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==================== CARD 3: 3. CẤU HÌNH ĐỀ XUẤT TỪ AI ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/surface_card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="@color/outline_soft"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tvStep2PartsHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="3. CẤU HÌNH ĐỀ XUẤT TỪ AI (8/8 LINH KIỆN)"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/layoutRecommendedPartsList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Thanh chốt đơn cố định dưới cùng (Tổng chi phí + Đưa vào Build PC + Thêm trọn bộ vào Giỏ) -->
+        <LinearLayout
+            android:id="@+id/bottomStep2ActionBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_card"
+            android:elevation="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvStep2TotalCost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Tổng: 18.320.000 đ"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStep2BudgetDiff"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Tiết kiệm: 180.000 đ"
+                    android:textColor="@color/success"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Nút 1: Đưa vào Build PC -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSendToBuildPc"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="1"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:text="Đưa vào Build PC"
+                android:textColor="@color/brand_on_primary_container"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/brand_primary_container"
+                app:cornerRadius="20dp" />
+
+            <!-- Nút 2: Thêm trọn bộ vào Giỏ -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddAllToCart"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="1"
+                android:minWidth="0dp"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:singleLine="true"
+                android:text="Thêm trọn bộ vào Giỏ"
+                android:textColor="@color/cta_text"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cta_bg"
+                app:cornerRadius="20dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

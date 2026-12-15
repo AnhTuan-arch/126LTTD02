@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nhãn giảm giá / tình trạng nhỏ trên góc trái ảnh sản phẩm (nền tối trong suốt chữ trắng) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#A8111827" />
+    <corners android:radius="99dp" />
+</shape>

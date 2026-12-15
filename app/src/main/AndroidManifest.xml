@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Applinhkiendientu">
+
+        <!-- Màn hình khởi động bắt buộc: Đăng nhập / Đăng ký / Khách vãng lai -->
+        <activity
+            android:name=".ui.auth.AuthActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Màn hình chính sau khi Đăng nhập hoặc chọn Khách vãng lai -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Tự Build PC (chỉ dành cho người dùng đã đăng nhập) -->
+        <activity
+            android:name=".ui.buildpc.BuildPcActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Màn hình Chi tiết Linh kiện & Phân tích AI (FPS, Bottleneck, Tiền điện, Đi dây) -->
+        <activity
+            android:name=".ui.detail.ProductDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Màn hình Phụ: Thông tin Xuất xứ, Bảo hành 36T, Chứng nhận & Nhãn Nghị định 43/2017/NĐ-CP -->
+        <activity
+            android:name=".ui.detail.ProductComplianceDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.detail.ProductDetailActivity" />
+
+        <!-- Màn hình Trợ lý AI & Chat Tư vấn chuyên biệt -->
+        <activity
+            android:name=".ui.ai.AiChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình mới: AI Tư vấn & Chat Build PC 2 bước đồng bộ 2 chiều với Bong bóng AI -->
+        <activity
+            android:name=".ui.aiconsult.AiConsultActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Đặt hàng 2 bước, Hóa đơn chi tiết & Thống kê Đơn đã bán -->
+        <activity
+            android:name=".ui.order.OrderPortalActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình AI Hardware Lens: Chụp ảnh nhận diện linh kiện & Truy xuất Nghị định 43/2017 -->
+        <activity
+            android:name=".ui.lens.HardwareLensActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Màn hình Camera Quét Mã Vạch 1D / QR Code Trực tiếp (Live Camera2 Preview) -->
+        <activity
+            android:name=".ui.scanner.BarcodeScannerActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- FileProvider phục vụ chụp ảnh Camera độ phân giải cao cho AI Vision & OCR đọc rõ chữ nhỏ -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ==================== DARK MODE SEMANTIC TOKENS (KHÔNG CÒN NỀN TRẮNG) ==================== -->
+    <!-- Nền màn hình chính xanh đen sâu (#0B1220) -->
+    <color name="bg_grad_start">#0B1220</color>
+    <color name="bg_grad_center">#0D1526</color>
+    <color name="bg_grad_end">#0B1220</color>
+    <color name="bg_screen">#0B1220</color>
+
+    <!-- Bề mặt Card, Ô nhập liệu, Bottom Bar (#162032 / #1E293B) & Viền mỏng (#2D3B52) -->
+    <color name="surface_card">#162032</color>
+    <color name="surface_elevated">#1E293B</color>
+    <color name="surface_muted">#243247</color>
+    <color name="surface_input">#162032</color>
+    <color name="surface_overlay_circle">#E61E293B</color>
+    <color name="seg_track_bg">#162032</color>
+    <color name="seg_track_stroke">#2D3B52</color>
+    <color name="outline_soft">#2D3B52</color>
+    <color name="outline_strong">#3B4D6B</color>
+
+    <!-- Chữ (Typography): Trắng dịu #F1F5F9 & Xám sáng #94A3B8 -->
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <!-- Màu nhấn (Accent): Cyan-Teal dịu mắt trên nền tối (#2DD4BF / #22D3EE) -->
+    <color name="brand_primary">#2DD4BF</color>
+    <color name="brand_primary_dark">#14B8A6</color>
+    <color name="brand_accent_cyan">#22D3EE</color>
+    <color name="brand_accent_azure">#38BDF8</color>
+    <color name="brand_on_primary">#062026</color>
+    <color name="brand_primary_container">#13363A</color>
+    <color name="brand_on_primary_container">#5EEAD4</color>
+
+    <color name="brand_secondary">#34D399</color>
+    <color name="brand_on_secondary">#05291E</color>
+    <color name="brand_secondary_container">#12382E</color>
+    <color name="brand_on_secondary_container">#A7F3D0</color>
+
+    <!-- Nút CTA nổi bật trong Dark Mode: Nền Cyan-Teal sáng #2DD4BF, chữ đậm #062026 cực rõ -->
+    <color name="cta_bg">#2DD4BF</color>
+    <color name="cta_text">#062026</color>
+    <color name="cta_dark">#2DD4BF</color>
+
+    <!-- Floating Bottom Bar & Vòng sáng Active (Dark) -->
+    <color name="nav_pill_bg">#F5162032</color>
+    <color name="nav_pill_stroke">#2D3B52</color>
+    <color name="nav_glow_start">#1C474B</color>
+    <color name="nav_glow_center">#173C42</color>
+    <color name="nav_glow_end">#225A61</color>
+    <color name="nav_glow_stroke">#2DD4BF</color>
+    <color name="dot_inactive">#334155</color>
+
+    <!-- 3 Slide Hero Banner Tối Sang Trọng (Dark) -->
+    <color name="banner_mint_start">#122D36</color>
+    <color name="banner_mint_center">#15363F</color>
+    <color name="banner_mint_end">#18424A</color>
+    <color name="banner_mint_stroke">#255A63</color>
+
+    <color name="banner_peach_start">#2A201B</color>
+    <color name="banner_peach_center">#34261E</color>
+    <color name="banner_peach_end">#402D21</color>
+    <color name="banner_peach_stroke">#593E2D</color>
+
+    <color name="banner_lavender_start">#201B36</color>
+    <color name="banner_lavender_center">#282144</color>
+    <color name="banner_lavender_end">#322854</color>
+    <color name="banner_lavender_stroke">#483A75</color>
+
+    <!-- Header & Tiến độ Tự Build PC (Dark) -->
+    <color name="build_header_bg">#0F172A</color>
+    <color name="build_header_card_bg">#162032</color>
+    <color name="build_header_card_stroke">#2D3B52</color>
+    <color name="build_progress_indicator">#2DD4BF</color>
+    <color name="build_progress_track">#24344D</color>
+    <color name="build_power_badge_bg">#13363A</color>
+    <color name="build_power_badge_text">#5EEAD4</color>
+
+    <!-- Thẻ AI & Thẻ KPI Quản trị (Dark) -->
+    <color name="ai_card_bg">#132D36</color>
+    <color name="ai_card_stroke">#23535E</color>
+    <color name="kpi_tile_bg">#1E293B</color>
+    <color name="kpi_tile_stroke">#2D3B52</color>
+
+    <!-- Giá & Trạng thái (Dark) -->
+    <color name="price">#F1F5F9</color>
+    <color name="price_highlight">#22D3EE</color>
+    <color name="success">#2DD4BF</color>
+    <color name="success_container">#123835</color>
+    <color name="warning">#FBBF24</color>
+    <color name="warning_container">#3B2B13</color>
+    <color name="danger">#FB7185</color>
+    <color name="required_badge_bg">#3F1926</color>
+    <color name="required_badge_text">#FDA4AF</color>
+    <color name="icon_container">#1E2D3D</color>
+    <color name="image_placeholder_bg">#1E293B</color>
+    <color name="star_amber">#FBBF24</color>
+
+    <!-- Tương thích ngược -->
+    <color name="pastel_mint_top">#0B1220</color>
+    <color name="pastel_mint_mid">#0D1526</color>
+    <color name="pastel_mint_bottom">#0B1220</color>
+    <color name="pastel_peach">#34261E</color>
+    <color name="pastel_lavender">#282144</color>
+    <color name="bg_screen_dark">#0B1220</color>
+    <color name="surface_card_dark">#162032</color>
+    <color name="surface_elevated_dark">#1E293B</color>
+    <color name="text_primary_dark">#F1F5F9</color>
+    <color name="text_secondary_dark">#94A3B8</color>
+    <color name="outline_soft_dark">#2D3B52</color>
+
+    <!-- AI Tư vấn & Chat Build PC (Dark Mode - tương phản cao, không nền trắng chói) -->
+    <color name="consult_ai_bubble_bg">#182C38</color>
+    <color name="consult_ai_bubble_stroke">#264759</color>
+    <color name="consult_user_bubble_bg">#0E7490</color>
+    <color name="consult_user_bubble_text">#F8FAFC</color>
+    <color name="consult_rec_card_bg">#1A2639</color>
+    <color name="consult_rec_card_stroke">#2DD4BF</color>
+    <color name="consult_cta_grad_start">#2563EB</color>
+    <color name="consult_cta_grad_end">#0D9488</color>
+    <color name="consult_cta_text">#F8FAFC</color>
+    <color name="consult_step_pill_bg">#162032</color>
+    <color name="consult_online_dot">#34D399</color>
+
+    <!-- Chi tiết sản phẩm, AI Lens, Accordion Hóa đơn & Zalo (Dark Mode) -->
+    <color name="on_accent_solid">#F8FAFC</color>
+    <color name="lens_scanner_card_bg">#1E293B</color>
+    <color name="lens_scanner_card_stroke">#3B4D6B</color>
+    <color name="lens_scanner_title">#C4B5FD</color>
+    <color name="lens_scanner_ready">#6EE7B7</color>
+    <color name="lens_btn_camera_bg">#7C6AF6</color>
+    <color name="lens_btn_gallery_bg">#2D3B52</color>
+    <color name="lens_btn_ocr_bg">#5EEAD4</color>
+    <color name="lens_btn_ocr_text">#062026</color>
+    <color name="lens_counter_pill_bg">#CC0F172A</color>
+    <color name="lens_sale_price">#FB7185</color>
+    <color name="lens_tag_amber_bg">#3B2B13</color>
+    <color name="lens_tag_amber_text">#FCD34D</color>
+    <color name="lens_tag_green_bg">#12382E</color>
+    <color name="lens_tag_green_text">#6EE7B7</color>
+    <color name="lens_tag_rose_bg">#3F1926</color>
+    <color name="lens_tag_rose_text">#FDA4AF</color>
+    <color name="lens_btn_build_bg">#2563EB</color>
+    <color name="lens_btn_buy_bg">#E11D48</color>
+    <color name="zalo_accent_bg">#122E44</color>
+    <color name="zalo_accent_stroke">#0284C7</color>
+    <color name="zalo_accent_text">#7DD3FC</color>
+</resources>

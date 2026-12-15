@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="stroke_thin">1dp</dimen>
+    <dimen name="stroke_thick">2dp</dimen>
+    <dimen name="category_icon_padding">14dp</dimen>
+    <dimen name="bottom_bar_extra_padding">10dp</dimen>
+</resources>

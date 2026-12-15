@@ -1,0 +1,189 @@
+<resources>
+    <string name="app_name">PC Parts</string>
+
+    <!-- ===== Màn hình Đăng nhập / Đăng ký (AuthActivity) ===== -->
+    <string name="auth_brand_tagline">Tự Build PC chuẩn xác</string>
+    <string name="auth_tab_login">Đăng nhập</string>
+    <string name="auth_tab_register">Đăng ký</string>
+    <string name="auth_login_title">Chào mừng trở lại</string>
+    <string name="auth_login_subtitle">Đăng nhập để Build PC và đặt hàng.</string>
+    <string name="auth_select_role_label">Vai trò đăng nhập</string>
+    <string name="role_customer">Khách</string>
+    <string name="role_main_admin">Admin</string>
+    <string name="role_guest">Khách lẻ</string>
+    <string name="auth_hint_customer">Khách hàng: hãy tự tạo tài khoản ở tab \"Đăng ký khách hàng\" trước khi đăng nhập.</string>
+    <string name="auth_hint_main">Tài khoản Main mặc định có sẵn: tên \"main\" · mật khẩu \"Abc123\".</string>
+    <string name="auth_quick_fill_main">Điền nhanh</string>
+    <string name="auth_username_hint">Tên đăng nhập (vd: main hoặc tài khoản đã tạo)</string>
+    <string name="auth_password_hint">Mật khẩu</string>
+    <string name="auth_btn_login">Đăng nhập</string>
+    <string name="auth_prompt_register">Chưa có tài khoản khách hàng? Bấm để tạo tài khoản mới</string>
+
+    <string name="auth_register_title">Tạo tài khoản Khách hàng</string>
+    <string name="auth_register_subtitle">Tự tạo tài khoản cá nhân để đăng nhập, Tự Build PC và đặt hàng.</string>
+    <string name="auth_reg_fullname_hint">Họ và tên (vd: Nguyễn Minh Anh)</string>
+    <string name="auth_reg_username_hint">Tên đăng nhập viết liền (vd: minhanh)</string>
+    <string name="auth_reg_phone_hint">Số điện thoại (vd: 0901234567)</string>
+    <string name="auth_reg_confirm_password_hint">Nhập lại mật khẩu</string>
+    <string name="auth_btn_register">Tạo tài khoản &amp; Đăng nhập</string>
+
+    <string name="auth_guest_box_title">Trải nghiệm không cần tài khoản?</string>
+    <string name="auth_guest_box_desc">Khách vãng lai chỉ xem danh mục &amp; thông số kỹ thuật sản phẩm (không thêm giỏ hàng, không đặt đơn, không Tự Build PC).</string>
+    <string name="auth_btn_guest">Xem với tư cách Khách vãng lai</string>
+
+    <!-- ===== Trang chủ (PC Parts) ===== -->
+    <string name="home_brand_title">PC Parts</string>
+    <string name="home_greeting_customer">Chào %1$s!</string>
+    <string name="home_greeting_main">Quản trị hệ thống (Main)</string>
+    <string name="home_greeting_guest">Chế độ Khách vãng lai</string>
+    <string name="guest_banner_notice">Chế độ Khách vãng lai (chỉ xem). Đăng nhập để Build PC &amp; đặt hàng.</string>
+    <string name="admin_panel_title">BẢNG QUẢN TRỊ MAIN</string>
+    <string name="admin_btn_add_product">+ Thêm linh kiện</string>
+    <string name="admin_btn_restock">Nhập thêm tồn kho</string>
+    <string name="home_search_hint">Tìm CPU, VGA, RAM, DDR5…</string>
+    <string name="home_build_pc_badge">TỰ BUILD PC</string>
+    <string name="home_build_pc_title">Tự Build PC tại nhà</string>
+    <string name="home_build_pc_desc">Tự động lọc Socket, chuẩn RAM DDR4/DDR5 &amp; nguồn PSU chuẩn xác.</string>
+    <string name="home_build_pc_action">Tự Build PC ngay</string>
+    <string name="home_section_categories">Danh mục linh kiện</string>
+    <string name="home_section_featured">Danh sách linh kiện</string>
+    <string name="home_product_count">%1$d SP</string>
+    <string name="sort_default">Mặc định</string>
+    <string name="sort_price_asc">Giá tăng</string>
+    <string name="sort_price_desc">Giá giảm</string>
+    <string name="sort_in_stock">Còn hàng</string>
+
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_cpu">CPU</string>
+    <string name="filter_main">Mainboard</string>
+    <string name="filter_ram">RAM</string>
+    <string name="filter_vga">VGA</string>
+    <string name="filter_ssd">SSD</string>
+    <string name="filter_psu">Nguồn PSU</string>
+    <string name="filter_case">Vỏ Case</string>
+    <string name="filter_cooler">Tản nhiệt</string>
+
+    <!-- Thanh điều hướng dưới -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_build_pc">Build PC</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_orders">Đơn hàng</string>
+    <string name="nav_warranty">Bảo hành</string>
+
+    <!-- ===== Màn hình Giỏ hàng & Thanh toán ===== -->
+    <string name="cart_screen_title">Giỏ hàng &amp; Thanh toán</string>
+    <string name="cart_screen_subtitle">Quản lý số lượng linh kiện, áp mã giảm giá và chọn phương thức thanh toán.</string>
+    <string name="cart_empty_title">Giỏ hàng đang trống</string>
+    <string name="cart_empty_desc">Hãy thêm linh kiện từ Trang chủ hoặc sử dụng công cụ Tự Build PC để ghép trọn bộ cấu hình.</string>
+    <string name="checkout_info_title">Thông tin giao hàng &amp; Thanh toán</string>
+    <string name="checkout_address_hint">Địa chỉ nhận hàng</string>
+    <string name="checkout_default_address">25 Nguyễn Văn Cừ, P. Chợ Quán, TP. Hồ Chí Minh</string>
+    <string name="checkout_promo_hint">Mã giảm giá (nhập PCPARTS500 giảm 500k)</string>
+    <string name="checkout_btn_apply_promo">Áp dụng</string>
+    <string name="checkout_payment_label">Phương thức thanh toán</string>
+    <string name="pay_cod">COD (Tiền mặt)</string>
+    <string name="pay_momo">Ví MoMo</string>
+    <string name="pay_vnpay">VNPay QR / Thẻ</string>
+    <string name="cart_btn_clear">Xóa giỏ</string>
+    <string name="cart_btn_checkout">Đặt hàng ngay</string>
+
+    <!-- ===== Màn hình Đơn hàng ===== -->
+    <string name="orders_screen_title">Theo dõi Đơn hàng</string>
+    <string name="orders_screen_subtitle">Theo dõi tiến độ, xem hóa đơn hoặc mua lại nhanh.</string>
+    <string name="order_status_pending">Chờ xử lý</string>
+    <string name="order_status_shipping">Đang giao</string>
+    <string name="order_status_completed">Hoàn thành</string>
+    <string name="order_status_cancelled">Đã hủy</string>
+    <string name="order_btn_cancel">Hủy đơn</string>
+    <string name="order_btn_advance">Duyệt tiếp</string>
+
+    <!-- ===== Màn hình Bảo hành & Cài đặt ===== -->
+    <string name="warranty_screen_title">Bảo hành Điện tử</string>
+    <string name="warranty_screen_subtitle">Quét Sê-ri hoặc nhập SĐT / Mã đơn để tra cứu.</string>
+    <string name="warranty_search_hint">Số Sê-ri, SĐT hoặc mã đơn…</string>
+    <string name="warranty_btn_search">Tra cứu</string>
+    <string name="warranty_active_badge">Còn bảo hành ✓</string>
+
+    <string name="settings_title">Cài đặt &amp; Tài khoản</string>
+    <string name="settings_theme_toggle">Giao diện Sáng / Tối</string>
+    <string name="settings_btn_theme">Giao diện Sáng / Tối</string>
+    <string name="settings_btn_change_password">Đổi mật khẩu</string>
+    <string name="settings_btn_switch_account">Đổi tài khoản</string>
+    <string name="settings_btn_logout">Đăng xuất</string>
+
+    <!-- ===== Tự Build PC ===== -->
+    <string name="build_pc_title">Tự Build PC</string>
+    <string name="build_pc_reset">Làm mới cấu hình</string>
+    <string name="build_pc_progress">Đã chọn %1$d/%2$d linh kiện</string>
+    <string name="build_pc_required_progress">Thiết yếu: %1$d/%2$d</string>
+    <string name="build_pc_power_empty">Chọn CPU và VGA để ước tính công suất</string>
+    <string name="build_pc_power_info">Công suất ước tính: %1$dW · Nguồn đề xuất ≥ %2$dW</string>
+    <string name="build_pc_section_components">Linh kiện cấu hình</string>
+    <string name="build_pc_section_suggest">Linh kiện đề xuất</string>
+    <string name="build_pc_suggest_default">Gợi ý CPU bán chạy để bắt đầu cấu hình</string>
+    <string name="build_pc_suggest_from_main">RAM &amp; SSD tương thích với %1$s</string>
+    <string name="build_pc_suggest_from_cpu">Mainboard &amp; tản nhiệt tương thích với %1$s</string>
+    <string name="build_pc_suggest_next">Gợi ý cho danh mục còn thiếu: %1$s</string>
+    <string name="build_pc_suggest_empty">Cấu hình đã đầy đủ, không còn đề xuất.</string>
+    <string name="build_pc_total_label">Tổng tiền</string>
+    <string name="build_pc_add_to_cart">Thêm vào giỏ</string>
+    <string name="build_pc_cart_hint">Chọn đủ %1$d linh kiện thiết yếu để thêm vào giỏ</string>
+    <string name="build_pc_cart_ready">Cấu hình hợp lệ ✓</string>
+
+    <!-- Item danh mục -->
+    <string name="build_pc_choose">Chọn</string>
+    <string name="build_pc_change">Đổi</string>
+    <string name="build_pc_remove">Bỏ linh kiện</string>
+    <string name="build_pc_required">Bắt buộc</string>
+    <string name="build_pc_not_selected">Chưa chọn linh kiện</string>
+
+    <!-- Tên danh mục -->
+    <string name="category_cpu">Vi xử lý (CPU)</string>
+    <string name="category_main">Bo mạch chủ (Mainboard)</string>
+    <string name="category_ram">Bộ nhớ RAM</string>
+    <string name="category_vga">Card đồ họa (VGA)</string>
+    <string name="category_ssd">Ổ cứng SSD</string>
+    <string name="category_psu">Nguồn máy tính (PSU)</string>
+    <string name="category_case">Vỏ máy (Case)</string>
+    <string name="category_cooler">Tản nhiệt CPU</string>
+
+    <!-- Thông số -->
+    <string name="spec_socket">Socket %1$s</string>
+    <string name="spec_ram_type">%1$s</string>
+    <string name="spec_tdp">TDP %1$dW</string>
+    <string name="spec_wattage">Công suất %1$dW</string>
+    <string name="spec_cooler_sockets">Hỗ trợ: %1$s</string>
+    <string name="spec_separator">" · "</string>
+    <string name="stock_in">Còn %1$d sản phẩm</string>
+    <string name="stock_low">Sắp hết · Còn %1$d</string>
+    <string name="stock_out">Hết hàng</string>
+
+    <!-- Bottom sheet chọn linh kiện -->
+    <string name="picker_title">Chọn %1$s</string>
+    <string name="picker_count">%1$d sản phẩm tương thích</string>
+    <string name="picker_filter_title">Đang lọc theo tương thích:</string>
+    <string name="picker_hint_socket">• Socket %1$s (theo %2$s)</string>
+    <string name="picker_hint_ram">• RAM %1$s (theo %2$s)</string>
+    <string name="picker_hint_min_watt">• Công suất ≥ %1$dW (TDP hệ thống + 100W dự phòng)</string>
+    <string name="picker_hint_max_tdp">• TDP ≤ %1$dW để vừa nguồn %2$s</string>
+    <string name="picker_empty">Không có linh kiện nào tương thích với cấu hình hiện tại. Hãy bỏ bớt linh kiện đã chọn để xem thêm lựa chọn.</string>
+    <string name="picker_selected">Đang chọn</string>
+
+    <!-- Thông báo -->
+    <string name="msg_selected">Đã chọn %1$s</string>
+    <string name="msg_removed">Đã bỏ %1$s</string>
+    <string name="msg_conflict_removed">Đã bỏ %1$s vì không còn tương thích với %2$s</string>
+    <string name="msg_undo">Hoàn tác</string>
+    <string name="msg_out_of_stock">%1$s đã hết hàng</string>
+    <string name="msg_missing_required">Còn thiếu: %1$s</string>
+    <string name="msg_added_to_cart">Đã thêm %1$d linh kiện (%2$s) vào giỏ hàng</string>
+    <string name="msg_single_added_to_cart">Đã thêm %1$s vào giỏ hàng</string>
+    <string name="msg_reset_confirm_title">Làm mới cấu hình?</string>
+    <string name="msg_reset_confirm_body">Toàn bộ linh kiện đã chọn sẽ bị xóa khỏi cấu hình.</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_reset">Làm mới</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_close">Đóng</string>
+
+    <string name="currency_format">%1$s đ</string>
+</resources>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thẻ sản phẩm trong Giỏ hàng (hỗ trợ Checkbox chọn mua từng món lẻ theo Mục 10.7 Báo cáo) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardCartItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="4dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="4dp"
+    android:layout_marginBottom="6dp"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/outline_soft"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <CheckBox
+            android:id="@+id/cbCartSelect"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:checked="true"
+            app:layout_constraintBottom_toBottomOf="@id/ivCartProduct"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivCartProduct" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivCartProduct"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginStart="4dp"
+            android:background="@color/image_placeholder_bg"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toEndOf="@id/cbCartSelect"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Rounded12"
+            tools:src="@drawable/ic_cpu" />
+
+        <TextView
+            android:id="@+id/tvCartName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btnCartRemove"
+            app:layout_constraintStart_toEndOf="@id/ivCartProduct"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Intel Core i5-13400F" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCartRemove"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="@string/build_pc_remove"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            app:icon="@drawable/ic_delete"
+            app:iconSize="18dp"
+            app:iconTint="?attr/colorOnSurfaceVariant"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvCartSpec"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivCartProduct"
+            app:layout_constraintTop_toBottomOf="@id/tvCartName"
+            tools:text="Socket LGA1700 · TDP 65W" />
+
+        <TextView
+            android:id="@+id/tvCartLinePrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="@style/TextAppearance.App.Price"
+            android:textSize="14.5sp"
+            app:layout_constraintBottom_toBottomOf="@id/layoutQtyControl"
+            app:layout_constraintEnd_toStartOf="@id/layoutQtyControl"
+            app:layout_constraintStart_toEndOf="@id/ivCartProduct"
+            app:layout_constraintTop_toTopOf="@id/layoutQtyControl"
+            tools:text="4.290.000 đ" />
+
+        <LinearLayout
+            android:id="@+id/layoutQtyControl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCartSpec">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQtyMinus"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="@null"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/ic_remove"
+                app:iconSize="16dp" />
+
+            <TextView
+                android:id="@+id/tvCartQuantity"
+                android:layout_width="34dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                tools:text="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQtyPlus"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="@null"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/ic_add"
+                app:iconSize="16dp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
