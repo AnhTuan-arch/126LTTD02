@@ -1759,6 +1759,7 @@ class MainActivity : AppCompatActivity() {
         var etName: TextInputEditText? = null
         var etCategory: TextInputEditText? = null
         var etPrice: TextInputEditText? = null
+        var etStock: TextInputEditText? = null
         var etSocket: TextInputEditText? = null
         var etRamType: TextInputEditText? = null
 
@@ -1771,25 +1772,39 @@ class MainActivity : AppCompatActivity() {
             negativeText = getString(R.string.action_cancel),
             onPositive = {
                 val name = etName?.text?.toString()?.trim().orEmpty()
-                val cat = etCategory?.text?.toString()?.trim()?.uppercase().orEmpty().ifEmpty { CategoryIds.CPU }
+                val cat = etCategory?.text?.toString()?.trim()?.uppercase().orEmpty()
+                val stockRaw = etStock?.text?.toString()?.trim().orEmpty()
                 val price = etPrice?.text?.toString()?.toLongOrNull() ?: 2_990_000L
                 val socket = etSocket?.text?.toString()?.trim()
                 val ram = etRamType?.text?.toString()?.trim()?.uppercase()
-                if (name.isBlank()) {
-                    showMessage("Vui lòng nhập tên linh kiện.", isWarning = true)
+
+                val validation = com.example.applinhkiendientu.util.ComponentValidator
+                    .validateComponentInput(
+                        name = name,
+                        code = cat,
+                        rawQuantity = stockRaw,
+                        requireKnownCategory = true
+                    )
+
+                if (!validation.isValid) {
+                    showMessage(
+                        validation.errorMessage ?: "Thông tin linh kiện không hợp lệ.",
+                        isWarning = true
+                    )
                 } else {
+                    val stock = stockRaw.toInt()
                     val created = CartRepository.addNewProduct(
                         name = name,
                         categoryId = cat,
                         price = price,
-                        stock = 15,
+                        stock = stock,
                         brand = name.substringBefore(" "),
                         socket = socket,
                         ramType = ram,
                         tdp = if (cat == CategoryIds.CPU || cat == CategoryIds.VGA) 125 else 0,
                         wattage = if (cat == CategoryIds.PSU) 750 else 0
                     )
-                    showMessage("✓ Đã thêm ${created.name} vào kho!")
+                    showMessage("✓ Đã thêm ${created.name} (SL: ${created.stock}) vào kho!")
                 }
             }
         ) { container, _ ->
@@ -1808,6 +1823,13 @@ class MainActivity : AppCompatActivity() {
                 "Giá bán VNĐ (vd: 14990000)",
                 "14990000",
                 InputType.TYPE_CLASS_NUMBER
+            )
+            etStock = StyledSheetHelper.addStyledInput(
+                this,
+                container,
+                "Số lượng nhập kho (vd: 15)",
+                "15",
+                InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
             )
             etSocket = StyledSheetHelper.addStyledInput(this, container, "Chuẩn Socket nếu có (LGA1700 / AM5)", "LGA1700")
             etRamType = StyledSheetHelper.addStyledInput(this, container, "Chuẩn RAM nếu có (DDR4 / DDR5)", "DDR5")
