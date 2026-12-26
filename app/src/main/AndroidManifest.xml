@@ -38,6 +38,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Màn hình Tìm linh kiện theo tên hoặc mã -->
+        <activity
+            android:name=".SearchProductActivity"
+            android:exported="false" />
+
         <!-- Màn hình Tự Build PC (chỉ dành cho người dùng đã đăng nhập) -->
         <activity
             android:name=".ui.buildpc.BuildPcActivity"
