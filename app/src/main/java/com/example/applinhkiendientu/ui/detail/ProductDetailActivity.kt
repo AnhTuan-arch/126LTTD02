@@ -796,17 +796,23 @@ class ProductDetailActivity : AppCompatActivity() {
                 }
             },
             onPositive = {
-                val updated = CartRepository.updateProduct(
-                    productId = product.id,
-                    newName = etName?.text?.toString()?.trim().orEmpty().ifEmpty { product.name },
-                    newPrice = etPrice?.text?.toString()?.toLongOrNull() ?: product.price,
-                    newStock = etStock?.text?.toString()?.toIntOrNull() ?: product.stock,
-                    newWarrantyMonths = etWarranty?.text?.toString()?.toIntOrNull() ?: product.warrantyMonths
-                )
-                if (updated != null) {
-                    product = updated
-                    renderAllSections()
-                    showMessage("Đã cập nhật thông tin sản phẩm!")
+                val parsedStock = etStock?.text?.toString()?.trim()?.toIntOrNull()
+                if (parsedStock == null || parsedStock < 0) {
+                    showMessage("Không cho phép số lượng tồn kho âm!")
+                } else {
+                    val updated = CartRepository.updateProduct(
+                        productId = product.id,
+                        newName = etName?.text?.toString()?.trim().orEmpty().ifEmpty { product.name },
+                        newPrice = etPrice?.text?.toString()?.toLongOrNull() ?: product.price,
+                        newStock = parsedStock,
+                        newWarrantyMonths = etWarranty?.text?.toString()?.toIntOrNull() ?: product.warrantyMonths
+                    )
+                    if (updated != null) {
+                        val status = com.example.applinhkiendientu.util.StockStatusUpdater.resolveStatus(updated.stock)
+                        product = updated
+                        renderAllSections()
+                        showMessage("Đã cập nhật tồn kho (${updated.stock} · ${status.label})!")
+                    }
                 }
             }
         ) { container, _ ->
@@ -823,7 +829,7 @@ class ProductDetailActivity : AppCompatActivity() {
                 container,
                 "Số lượng tồn kho",
                 product.stock.toString(),
-                InputType.TYPE_CLASS_NUMBER
+                InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
             )
             etWarranty = StyledSheetHelper.addStyledInput(
                 this,
